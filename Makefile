@@ -19,9 +19,8 @@ GOFILES := $(shell find . -name '*.go' -not -path './cmd/*')
 # Root-module packages (cmd/ is a separate module, excluded by go list ./...).
 PKGS := $(shell go list ./...)
 
-# gopls modernizer analyzer. Shipped as an internal package, so it is run via
-# `go run` (cannot be `go install`ed from outside x/tools).
-MODERNIZE := go run golang.org/x/tools/gopls/internal/analysis/modernize/cmd/modernize@latest
+# Run the public modernize command at a fixed version for reproducible checks.
+MODERNIZE := go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@v0.53.0
 
 .PHONY: tools fmt tidy vet lint modernize modernize-check vuln test cover pre-check check
 
