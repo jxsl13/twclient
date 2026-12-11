@@ -1,6 +1,6 @@
 module github.com/jxsl13/twclient
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/jxsl13/twmap v0.3.0
